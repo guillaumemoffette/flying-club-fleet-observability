@@ -1,0 +1,23 @@
+{
+  "name": "club-fleet-exporter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Prometheus exporter for the Aéro-club du Québec fleet, using live ADS-B data from adsb.lol",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsc && node dist/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@prometheus-io/client": "^0.16.1"
+  }
+}

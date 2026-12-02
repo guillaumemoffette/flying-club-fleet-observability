@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.env
+# Real fleet config stays private; only fleet.example.json is published.
+config/*
+!config/fleet.example.json

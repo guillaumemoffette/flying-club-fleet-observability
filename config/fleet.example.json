@@ -1,0 +1,24 @@
+{
+  "name": "Example Flying Club",
+  "bases": [
+    { "icao": "CYHU", "name": "Montréal/Saint-Hubert", "lat": 45.517, "lon": -73.417 },
+    { "icao": "CYMX", "name": "Mirabel", "lat": 45.680, "lon": -74.039 },
+    { "icao": "CYQB", "name": "Québec", "lat": 46.791, "lon": -71.393 },
+    { "icao": "CYRQ", "name": "Trois-Rivières", "lat": 46.353, "lon": -72.679 },
+    { "icao": "CYND", "name": "Ottawa/Gatineau", "lat": 45.522, "lon": -75.564 }
+  ],
+  "aircraft": [
+    { "registration": "C-GDMA", "model": "Cessna 172N", "base": "CYHU", "operation": "VFR/IFR", "engines": "single" },
+    { "registration": "C-GDMB", "model": "Cessna 152", "base": "CYHU", "operation": "VFR", "engines": "single" },
+    { "registration": "C-FDMC", "model": "Piper PA-28 Warrior II", "base": "CYHU", "operation": "VFR", "engines": "single" },
+    { "registration": "C-FDMD", "model": "Piper PA-44 Seminole", "base": "CYHU", "operation": "VFR/IFR", "engines": "multi" },
+    { "registration": "C-GDME", "model": "Cessna 172S", "base": "CYMX", "operation": "VFR/IFR", "engines": "single" },
+    { "registration": "C-GDMF", "model": "Cessna 150M", "base": "CYMX", "operation": "VFR", "engines": "single" },
+    { "registration": "C-FDMG", "model": "Mooney M20J", "base": "CYQB", "operation": "VFR/IFR", "engines": "single" },
+    { "registration": "C-FDMH", "model": "Cessna 172M", "base": "CYQB", "operation": "VFR", "engines": "single" },
+    { "registration": "C-GDMI", "model": "Piper PA-28 Archer", "base": "CYRQ", "operation": "VFR", "engines": "single" },
+    { "registration": "C-GDMJ", "model": "Cessna 182P", "base": "CYRQ", "operation": "VFR", "engines": "single" },
+    { "registration": "C-FDMK", "model": "Cessna 172P", "base": "CYND", "operation": "VFR/IFR", "engines": "single" },
+    { "registration": "C-FDML", "model": "Diamond DA40", "base": "CYND", "operation": "VFR/IFR", "engines": "single" }
+  ]
+}

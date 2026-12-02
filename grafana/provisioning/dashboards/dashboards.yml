@@ -1,0 +1,9 @@
+apiVersion: 1
+
+providers:
+  - name: club-fleet
+    folder: Flying club
+    type: file
+    allowUiUpdates: true
+    options:
+      path: /var/lib/grafana/dashboards

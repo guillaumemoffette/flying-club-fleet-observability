@@ -1,0 +1,11 @@
+apiVersion: 1
+
+datasources:
+  # Infinity (Grafana Labs plugin) reads the exporter's cached METAR/TAF JSON.
+  - name: Aviation weather
+    uid: weather
+    type: yesoreyeram-infinity-datasource
+    url: http://exporter:9101
+    jsonData:
+      allowedHosts:
+        - http://exporter:9101
