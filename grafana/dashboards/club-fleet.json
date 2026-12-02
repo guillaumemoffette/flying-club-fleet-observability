@@ -312,34 +312,19 @@
     },
     {
       "id": 17,
-      "type": "table",
-      "title": "METAR / TAF",
-      "gridPos": { "x": 0, "y": 26, "w": 24, "h": 11 },
+      "type": "gmoffette-weatherbriefing-panel",
+      "title": "Weather briefing — METAR & TAF",
+      "description": "Custom panel plugin (weather-panel/): decoded METAR, flight-category TAF timeline (hatched lanes = TEMPO/PROB) and plain-language TAF.",
+      "gridPos": { "x": 0, "y": 26, "w": 24, "h": 30 },
       "datasource": { "type": "datasource", "uid": "-- Dashboard --" },
       "targets": [ { "refId": "A", "datasource": { "type": "datasource", "uid": "-- Dashboard --" }, "panelId": 16, "withTransforms": false } ],
-      "transformations": [
-        {
-          "id": "organize",
-          "options": {
-            "excludeByName": { "Name": true, "Bases": true, "Category": true, "Observed": true, "Wind": true, "Visibility": true, "Ceiling": true, "Temp / Dew": true, "Altimeter": true },
-            "indexByName": { "Station": 0, "METAR": 1, "TAF": 2 }
-          }
-        }
-      ],
-      "fieldConfig": {
-        "defaults": { "custom": { "align": "left", "wrapText": true, "cellOptions": { "type": "auto", "wrapText": true } } },
-        "overrides": [
-          { "matcher": { "id": "byName", "options": "Station" }, "properties": [ { "id": "custom.width", "value": 80 } ] },
-          { "matcher": { "id": "byName", "options": "METAR" }, "properties": [ { "id": "custom.width", "value": 520 } ] }
-        ]
-      },
-      "options": { "showHeader": true, "cellHeight": "sm" }
+      "options": { "showDecoded": true, "showRaw": false, "timeMode": "utc", "minCardWidth": 420 }
     },
     {
       "id": 7,
       "type": "state-timeline",
       "title": "Activity timeline",
-      "gridPos": { "x": 0, "y": 37, "w": 24, "h": 10 },
+      "gridPos": { "x": 0, "y": 56, "w": 24, "h": 10 },
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "targets": [
         { "refId": "A", "expr": "fleet_aircraft_visible{base=~\"$base\", registration=~\"$registration\"} + 2 * fleet_aircraft_airborne{base=~\"$base\", registration=~\"$registration\"}", "legendFormat": "{{registration}}" }
@@ -368,7 +353,7 @@
       "id": 8,
       "type": "timeseries",
       "title": "Altitude",
-      "gridPos": { "x": 0, "y": 47, "w": 12, "h": 9 },
+      "gridPos": { "x": 0, "y": 66, "w": 12, "h": 9 },
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "targets": [
         { "refId": "A", "expr": "fleet_aircraft_altitude_feet{base=~\"$base\", registration=~\"$registration\"}", "legendFormat": "{{registration}}" }
@@ -387,7 +372,7 @@
       "id": 9,
       "type": "timeseries",
       "title": "Ground speed",
-      "gridPos": { "x": 12, "y": 47, "w": 12, "h": 9 },
+      "gridPos": { "x": 12, "y": 66, "w": 12, "h": 9 },
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "targets": [
         { "refId": "A", "expr": "fleet_aircraft_ground_speed_knots{base=~\"$base\", registration=~\"$registration\"}", "legendFormat": "{{registration}}" }
@@ -406,7 +391,7 @@
       "id": 10,
       "type": "bargauge",
       "title": "Flight hours per aircraft (7 days)",
-      "gridPos": { "x": 0, "y": 56, "w": 12, "h": 10 },
+      "gridPos": { "x": 0, "y": 75, "w": 12, "h": 10 },
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "targets": [
         { "refId": "A", "expr": "sort_desc(sum by (registration) (increase(fleet_aircraft_airborne_seconds_total{base=~\"$base\", registration=~\"$registration\"}[7d])) / 3600)", "legendFormat": "{{registration}}", "instant": true }
@@ -421,7 +406,7 @@
       "id": 11,
       "type": "piechart",
       "title": "Flight hours by base (7 days)",
-      "gridPos": { "x": 12, "y": 56, "w": 12, "h": 10 },
+      "gridPos": { "x": 12, "y": 75, "w": 12, "h": 10 },
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "targets": [
         { "refId": "A", "expr": "sum by (base) (increase(fleet_aircraft_airborne_seconds_total{base=~\"$base\", registration=~\"$registration\"}[7d])) / 3600", "legendFormat": "{{base}}", "instant": true }
@@ -434,13 +419,13 @@
       "type": "row",
       "title": "Exporter health",
       "collapsed": true,
-      "gridPos": { "x": 0, "y": 66, "w": 24, "h": 1 },
+      "gridPos": { "x": 0, "y": 85, "w": 24, "h": 1 },
       "panels": [
         {
           "id": 13,
           "type": "timeseries",
           "title": "ADS-B API requests",
-          "gridPos": { "x": 0, "y": 67, "w": 8, "h": 8 },
+          "gridPos": { "x": 0, "y": 86, "w": 8, "h": 8 },
           "datasource": { "type": "prometheus", "uid": "prometheus" },
           "targets": [
             { "refId": "A", "expr": "sum by (status) (rate(adsb_api_requests_total[$__rate_interval]))", "legendFormat": "{{status}}" }
@@ -457,7 +442,7 @@
           "id": 14,
           "type": "timeseries",
           "title": "ADS-B API latency (p50 / p95)",
-          "gridPos": { "x": 8, "y": 67, "w": 8, "h": 8 },
+          "gridPos": { "x": 8, "y": 86, "w": 8, "h": 8 },
           "datasource": { "type": "prometheus", "uid": "prometheus" },
           "targets": [
             { "refId": "A", "expr": "histogram_quantile(0.5, sum by (le) (rate(adsb_api_request_duration_seconds_bucket[$__rate_interval])))", "legendFormat": "p50" },
@@ -469,7 +454,7 @@
           "id": 15,
           "type": "timeseries",
           "title": "All traffic in polled area",
-          "gridPos": { "x": 16, "y": 67, "w": 8, "h": 8 },
+          "gridPos": { "x": 16, "y": 86, "w": 8, "h": 8 },
           "datasource": { "type": "prometheus", "uid": "prometheus" },
           "targets": [
             { "refId": "A", "expr": "adsb_traffic_in_area", "legendFormat": "aircraft" }

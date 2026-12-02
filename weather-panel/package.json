@@ -1,0 +1,29 @@
+{
+  "name": "weather-briefing-panel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Grafana panel: decoded METAR, TAF timeline and plain-language TAF.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "rollup -c",
+    "dev": "rollup -c --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@emotion/css": "^11.13.5",
+    "@grafana/data": "^13.3.2",
+    "@grafana/ui": "^13.3.2",
+    "@rollup/plugin-node-resolve": "^16.0.3",
+    "@types/react": "^19.3.3",
+    "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "rollup": "^4.69.2",
+    "rollup-plugin-esbuild": "^6.2.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

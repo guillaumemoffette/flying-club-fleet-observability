@@ -29,7 +29,10 @@ services:
       - exporter
 
   grafana:
-    image: grafana/grafana:latest
+    # grafana/grafana:latest + the Weather Briefing panel built from weather-panel/
+    build:
+      context: .
+      dockerfile: grafana/Dockerfile
     restart: unless-stopped
     environment:
       GF_SECURITY_ADMIN_USER: ${GF_ADMIN_USER:-admin}
@@ -38,6 +41,9 @@ services:
       GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
       GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/club-fleet.json
       GF_PLUGINS_PREINSTALL_SYNC: yesoreyeram-infinity-datasource
+      # Plugins live in the image, not in the grafana-data volume, so rebuilds take effect.
+      GF_PATHS_PLUGINS: /var/lib/grafana-plugins
+      GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS: gmoffette-weatherbriefing-panel
     volumes:
       - ./grafana/provisioning:/etc/grafana/provisioning:ro
       - ./grafana/dashboards:/var/lib/grafana/dashboards:ro

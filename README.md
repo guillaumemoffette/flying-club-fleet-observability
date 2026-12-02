@@ -12,6 +12,8 @@ flowchart LR
   C --> D[Grafana dashboard]
   B -->|/weather JSON| E[Infinity datasource]
   E --> D
+  E --> P[Weather Briefing<br/>custom panel plugin]
+  P --> D
 ```
 
 ## Features
@@ -20,9 +22,20 @@ flowchart LR
 - Fleet status table: airborne / on ground / not seen, altitude, ground speed, last contact
 - Activity timeline per aircraft, altitude and speed history
 - Observed flight hours per aircraft and per base
-- Weather at each base: flight category (VFR/MVFR/IFR/LIFR), wind, visibility, ceiling, altimeter, raw METAR and TAF (bases without a reporting station use a nearby one, see `metarStation`)
+- Weather at each base: flight category (VFR/MVFR/IFR/LIFR), wind, visibility, ceiling, altimeter (bases without a reporting station use a nearby one, see `metarStation`)
+- **Weather Briefing panel** (custom plugin, [weather-panel/](weather-panel/)): decoded METAR, TAF drawn as a flight-category timeline with TEMPO/PROB lanes, and every TAF group in plain English
 - Exporter health: API request rate, latency (p50/p95), traffic in the area
 - Filters by base and aircraft
+
+## Weather Briefing panel
+
+A Grafana panel plugin written from scratch in TypeScript + React (`@grafana/data`, `@grafana/ui`, Emotion, theme-aware), bundled with Rollup as an AMD module like `@grafana/create-plugin` output.
+
+- `src/parser/`: dependency-free METAR/TAF parser (wind, gusts, fractional and metric visibility, weather codes, cloud layers, FM/BECMG/TEMPO/PROB groups, month rollover) with Vitest unit tests
+- Prevailing conditions are rebuilt at each FM/BECMG boundary; TEMPO/PROB groups are overlaid on them to get their own flight category
+- Hover a timeline segment for the decoded forecast; options for UTC or dashboard time zone, raw text, card width
+
+It reads any frame with `METAR` / `TAF` string fields, so it works with other datasources too. `docker compose up` builds it into the Grafana image ([grafana/Dockerfile](grafana/Dockerfile)); it is unsigned and allowed through `GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS`. See [weather-panel/README.md](weather-panel/README.md).
 
 ## Run
 
@@ -95,4 +108,5 @@ SIMULATE=true
 
 - [ ] Alerting: emergency squawk, aircraft not seen for N days
 - [ ] Flight detection (take-off / landing events) and logs in Loki
-- [ ] Custom Grafana panel plugin (TypeScript, React, ECharts): flight profile / fleet board
+- [x] Custom Grafana panel plugin: weather briefing
+- [ ] Custom panel: flight profile / fleet board
